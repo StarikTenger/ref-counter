@@ -77,6 +77,7 @@ This section captures newly requested behavior updates:
 11. **Configure Paths**: `ref config --path *dir*`
    - Functionality: Configure custom locations for data and backups.
    - Implementation: Persist configuration in a small settings file and load it on startup.
+   - Include HTML output path in config (for example `paths.html_dir`) so users can control where generated HTML is written.
 
 12. **Show Help**: `ref help`, `ref --help`, `ref -h`
    - Functionality: Show usage examples and all available commands.
@@ -126,6 +127,7 @@ This section captures newly requested behavior updates:
 ### What is stored where
 - `config.json`
    - User-defined paths (if changed via `ref config --path`).
+   - HTML output location (for example `paths.html_dir`, default: `~/Downloads`).
    - Confirmation preferences per action (for example: `confirm.flush`, `confirm.delete_last`).
    - Optional future settings (default browser behavior, display format, etc.).
 - `refs.csv`
@@ -138,8 +140,10 @@ This section captures newly requested behavior updates:
 1. If user runs `ref config --path <dir>`, application stores this in `config.json` and uses:
     - `<dir>/refs.csv`
     - `<dir>/backups/`
-2. If no custom path is set, application uses the Linux defaults above.
-3. On startup, missing directories/files are created automatically.
+2. HTML output path is resolved from config key `paths.html_dir`.
+3. Default HTML output directory is `~/Downloads` (for browser-friendly access), writing `refs.html` there unless overridden.
+4. If no custom path is set, application uses the Linux defaults above.
+5. On startup, missing directories/files are created automatically.
 
 ### Safety behavior
 - Before destructive operations (`flush`, `backup restore`), create auto-backup in the active backups directory.

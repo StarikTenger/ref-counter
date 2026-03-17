@@ -100,6 +100,7 @@ Before destructive operations, the app creates automatic backups when needed.
 - `ref config set KEY VALUE` — update config value.
 - `ref config reset` — reset config to defaults.
 - `ref config --path DIR` — set the data directory.
+- `ref config set paths.html_dir DIR` — set where `ref html` writes `refs.html`.
 - `ref config paths` — show resolved config/data/backup paths.
 - `ref paths` — shortcut to show resolved paths.
 
@@ -152,6 +153,7 @@ Default Linux paths:
 - Config: `~/.config/ref-counter/config.json`
 - Data: `~/.local/share/ref-counter/refs.csv`
 - Backups: `~/.local/share/ref-counter/backups/`
+- HTML output: `~/Downloads/refs.html` (configurable via `paths.html_dir`)
 
 To see active paths on your machine:
 

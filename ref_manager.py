@@ -46,6 +46,8 @@ class AppPaths:
     data_dir: Path
     csv_file: Path
     backup_dir: Path
+    html_dir: Path
+    html_file: Path
 
 
 def timestamp_name() -> str:
@@ -61,6 +63,7 @@ def default_config() -> dict[str, Any]:
         "schema_version": SCHEMA_VERSION,
         "paths": {
             "data_dir": str(Path.home() / ".local" / "share" / APP_NAME),
+            "html_dir": str(Path.home() / "Downloads"),
         },
         "confirm": {
             "flush": True,
@@ -117,6 +120,8 @@ def load_config() -> tuple[dict[str, Any], AppPaths]:
 
     data_dir_raw = config["paths"].get("data_dir") or str(Path.home() / ".local" / "share" / APP_NAME)
     data_dir = Path(data_dir_raw).expanduser().resolve()
+    html_dir_raw = config["paths"].get("html_dir") or str(Path.home() / "Downloads")
+    html_dir = Path(html_dir_raw).expanduser().resolve()
 
     paths = AppPaths(
         config_dir=config_dir,
@@ -124,6 +129,8 @@ def load_config() -> tuple[dict[str, Any], AppPaths]:
         data_dir=data_dir,
         csv_file=data_dir / "refs.csv",
         backup_dir=data_dir / "backups",
+        html_dir=html_dir,
+        html_file=html_dir / "refs.html",
     )
 
     return config, paths
@@ -133,6 +140,7 @@ def ensure_storage(paths: AppPaths) -> None:
     paths.config_dir.mkdir(parents=True, exist_ok=True)
     paths.data_dir.mkdir(parents=True, exist_ok=True)
     paths.backup_dir.mkdir(parents=True, exist_ok=True)
+    paths.html_dir.mkdir(parents=True, exist_ok=True)
     if not paths.csv_file.exists():
         write_csv_rows(paths.csv_file, [])
 
@@ -321,6 +329,7 @@ def print_paths(paths: AppPaths) -> None:
     print(f"data_dir:    {paths.data_dir}")
     print(f"csv_file:    {paths.csv_file}")
     print(f"backup_dir:  {paths.backup_dir}")
+    print(f"html_file:   {paths.html_file}")
 
 
 def config_get(config: dict[str, Any], dotted_key: str) -> Any:
@@ -350,6 +359,10 @@ def config_set(config: dict[str, Any], dotted_key: str, raw_value: str) -> None:
         return
 
     if dotted_key == "paths.data_dir":
+        cur[key] = str(Path(raw_value).expanduser().resolve())
+        return
+
+    if dotted_key == "paths.html_dir":
         cur[key] = str(Path(raw_value).expanduser().resolve())
         return
 
@@ -436,7 +449,8 @@ def cmd_display(_: argparse.Namespace, __: dict[str, Any], paths: AppPaths) -> i
 
 def cmd_html(_: argparse.Namespace, __: dict[str, Any], paths: AppPaths) -> int:
     rows = read_csv_rows(paths.csv_file)
-    out_file = paths.data_dir / "refs.html"
+    out_file = paths.html_file
+    out_file.parent.mkdir(parents=True, exist_ok=True)
 
     items = []
     for row in rows:
@@ -607,6 +621,9 @@ def cmd_clean(args: argparse.Namespace, config: dict[str, Any], paths: AppPaths)
     for p in paths.data_dir.glob("*.tmp"):
         p.unlink(missing_ok=True)
         removed.append(p)
+    if paths.html_file.exists():
+        paths.html_file.unlink(missing_ok=True)
+        removed.append(paths.html_file)
 
     if not removed:
         print("Nothing to clean.")
