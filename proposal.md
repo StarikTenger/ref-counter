@@ -21,5 +21,28 @@ Some other commands in mind:
 - delete: when deleting last link(s), link counter decreases. For example I add links 1,2,3, delete 3 add new one -> it is 3 again. The key moment is that EXISING links DO NOT change numbers
 - aliases? like ref e instead of ref edit
 
+# TODO 17 MAR 2026
+backup management:
+- access by backup number
+- autocomplete
+- backup preview
+
+better help:
+- show command arguments. ex.: backup  help doesn't show how to specify backup name. Probably same situation for other help menus
+- some commands help menus lack description
+
+Comments: parentheses () doen't work. Bash restriction or not?
+
+BIG ascii art numbers? https://codegolf.stackexchange.com/questions/281966/increment-an-ascii-art-number
+
+Edit last as default option
+
+Option to open .csv file. As for me it would be easier to edit plaintext than deal with `ref edit`
+
+Autoupdate html on change (if html file exists)
+
+When asking for deletion confirmation, show which entry you are going to delete
+
+
 # For later
 Browser extension: quickly save the link
